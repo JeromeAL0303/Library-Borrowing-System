@@ -50,7 +50,7 @@ public class fileManager {
             this.bookFile = this.folder.resolve("books.csv");
 
             if(! Files.exists(this.bookFile)) {
-                Files.writeString(this.bookFile, "bookId,title,author,status");
+                Files.writeString(this.bookFile, "bookId,title,author,status", StandardOpenOption.CREATE);
             }
 
             try(Scanner file = new Scanner(this.bookFile)) {
@@ -73,7 +73,7 @@ public class fileManager {
             this.bookBorrowedFile = this.folder.resolve("borrowedBook.csv");
 
             if(! Files.exists(this.bookBorrowedFile)) {
-                Files.writeString(this.bookBorrowedFile, "recordId,bookId,borrowedName,borrowedDate,returnDate,status");
+                Files.writeString(this.bookBorrowedFile, "recordId,bookId,borrowedName,borrowedDate,returnDate,status", StandardOpenOption.CREATE);
             }
 
             try(Scanner file = new Scanner(this.bookBorrowedFile)) {
