@@ -51,7 +51,21 @@ public class BooksManager {
         }
     }
 
-    public void searchBook() {
+    public void searchBook(String[] finder) {
+        String[] search = finder;
 
+        if(! (search[0] == null && search[1] == null)) {
+
+            //Book ID
+            for(Book book : this.book) {
+                if (Integer.valueOf(search[0]) == 1 && Integer.valueOf(search[1]) == book.getBookId()) {
+                    System.out.println(book);
+                } else if(Integer.valueOf(search[0]) == 2 && book.getTitle().contains(search[1])) {
+                    System.out.println(book);
+                } else if(Integer.valueOf(search[0]) == 3 && book.getAuthor().contains(search[1])) {
+                    System.out.println(book);
+                }
+            }
+        }
     }
 }
