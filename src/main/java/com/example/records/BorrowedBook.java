@@ -3,14 +3,16 @@ package com.example.records;
 public class BorrowedBook {
     private int recordId;
     private int bookId;
+    private String bookTitle;
     private String borrowedName;
     private String borrowedDate;
     private String returnDate;
     private String status;
 
-    public BorrowedBook(int recordId, int bookId, String borrowedName, String borrowedDate, String returnDate, String status) {
+    public BorrowedBook(int recordId, int bookId, String title, String borrowedName, String borrowedDate, String returnDate, String status) {
         this.recordId = recordId;
         this.bookId = bookId;
+        this.bookTitle = title;
         this.borrowedName = borrowedName;
         this.borrowedDate = borrowedDate;
         this.returnDate = returnDate;
@@ -23,6 +25,10 @@ public class BorrowedBook {
 
     public int getBookId() {
         return this.bookId;
+    }
+
+    public String getBookTitle() {
+        return this.bookTitle;
     }
 
     public String getBorrowedName() {

@@ -73,7 +73,7 @@ public class fileManager {
             this.bookBorrowedFile = this.folder.resolve("borrowedBook.csv");
 
             if(! Files.exists(this.bookBorrowedFile)) {
-                Files.writeString(this.bookBorrowedFile, "recordId,bookId,borrowedName,borrowedDate,returnDate,status", StandardOpenOption.CREATE);
+                Files.writeString(this.bookBorrowedFile, "recordId,bookId,title,borrowedName,borrowedDate,returnDate,status", StandardOpenOption.CREATE);
             }
 
             try(Scanner file = new Scanner(this.bookBorrowedFile)) {
@@ -115,7 +115,7 @@ public class fileManager {
             while(file.hasNextLine()) {
                 String[] borrowedBook = file.nextLine().split(",");
 
-                this.borrowedBooks.add(new BorrowedBook(Integer.valueOf(borrowedBook[0]), Integer.valueOf(borrowedBook[1]), borrowedBook[2], borrowedBook[3], borrowedBook[4], borrowedBook[5]));
+                this.borrowedBooks.add(new BorrowedBook(Integer.valueOf(borrowedBook[0]), Integer.valueOf(borrowedBook[1]),borrowedBook[2], borrowedBook[3], borrowedBook[4], borrowedBook[5], borrowedBook[6]));
             }
 
         } catch (IOException e) {
@@ -139,10 +139,10 @@ public class fileManager {
     public void updateBorrowedBooksCsv() {
 
         try {
-            Files.writeString(this.bookBorrowedFile, "recordId,bookId,borrowedName,borrowedDate,returnDate,status");
+            Files.writeString(this.bookBorrowedFile, "recordId,bookId,title,borrowedName,borrowedDate,returnDate,status");
     
             for(BorrowedBook borrow : this.borrowedBooks) {
-                Files.writeString(this.bookBorrowedFile, borrow.getRecordId() + "," + borrow.getBookId() + "," + borrow.getBorrowedName() + "," + borrow.getBorrowedDate() + "," + borrow.getReturnDate() + "," + borrow.getStatus(), StandardOpenOption.APPEND);
+                Files.writeString(this.bookBorrowedFile, borrow.getRecordId() + "," + borrow.getBookId() + "," + borrow.getBookTitle() + "," + borrow.getBorrowedName() + "," + borrow.getBorrowedDate() + "," + borrow.getReturnDate() + "," + borrow.getStatus(), StandardOpenOption.APPEND);
             }
         } catch (IOException e) {
             System.out.println(e);

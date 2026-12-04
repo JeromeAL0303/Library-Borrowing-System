@@ -2,11 +2,21 @@ package com.example.library;
 
 import java.util.ArrayList;
 
+import com.example.file.fileManager;
+
 public class BooksManager {
+    private fileManager file;
+
     private ArrayList<Book> book;
 
-    public BooksManager(ArrayList<Book> book) {
+    public BooksManager(ArrayList<Book> book, fileManager file) {
         this.book = book;
+        this.file = file;
+    }
+
+    public void savingFile() {
+        this.file.updateBooksCsv();
+        this.file.updateBorrowedBooksCsv();
     }
 
     public String bookStatus(boolean ifBorrowed) {
@@ -18,12 +28,18 @@ public class BooksManager {
     }
 
     public void viewAllBook() {
+        String column = " | ";
+        for(String columnName : this.file.getBookColumnName()) {
+            column = column + columnName + " | ";
+        }
+
+        System.out.println(column);
         for(Book bookInfo : this.book) {
             System.out.println(bookInfo);
         }
     }
 
-    public void addBook(String title, String author) {
+    public boolean addBook(String title, String author) {
         int bookId = 100;
 
         if(! this.book.isEmpty()) {
@@ -32,27 +48,40 @@ public class BooksManager {
             bookId++;
         }
 
+        for(Book book : this.book) {
+            if(book.getTitle().equals(title)) {
+                return false;              
+            }
+        }
+       
         this.book.add(new Book(bookId, title, author, this.bookStatus(true)));
+   
+        System.out.println("Book successfully added!\n");
+        System.out.println("Generated Book ID: " + bookId);
+        return true;
     }
 
-    public void removeBook(String title, String author) {
+    public boolean removeBook(String title, String author) {
         int bookId = 100;
         
         for(Book book : this.book) {
             if(book.getTitle().equals(title) && book.getAuthor().equals(author)) {
                 this.book.remove(book);
-                break;
+
+                //Reset the number of Book ID
+                for(Book book2 : this.book) {
+                    book2.setBookId(bookId++);
+                }
+       
+                return true;
             }
         }
-
-        //Reduce the number of Book ID
-        for(Book book : this.book) {
-            book.setBookId(bookId++);
-        }
+        return false;
     }
 
     public void searchBook(String[] finder) {
         String[] search = finder;
+        
 
         if(! (search[0] == null && search[1] == null)) {
 
@@ -67,5 +96,40 @@ public class BooksManager {
                 }
             }
         }
+    }
+
+    public boolean bookInformation(int bookId) {
+        int start = 0;
+        int end = this.book.size() - 1;
+
+        while(start <= end) {
+
+            int middle = (start + end) / 2;
+
+            if (this.book.get(middle).getBookId() == bookId) {
+                if(this.book.get(middle).getStatus().equals(this.bookStatus(true))) {
+                    System.out.println("Status: " + this.book.get(middle).getStatus() + "\n");
+                    System.out.println("This book is currently unavailable.");
+                    return false;
+                } else {
+                    System.out.println("Book Information");
+                    System.out.println("----------------------------------------");
+                    System.out.println("Title   : " + this.book.get(middle).getTitle());
+                    System.out.println("Author  : " + this.book.get(middle).getAuthor());
+                    System.out.println("Status  : " + this.book.get(middle).getStatus());
+                    System.out.println("----------------------------------------\n");
+                }
+                
+                return true;
+            }
+
+            if(bookId > this.book.get(middle).getBookId()) {
+                start = middle + 1;
+            } else {
+                end = middle - 1;
+            }
+        }
+        System.out.println("\nBook not found.");
+        return false;
     }
 }
