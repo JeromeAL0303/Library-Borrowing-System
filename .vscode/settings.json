@@ -1,3 +1,10 @@
 {
-    "java.debug.settings.onBuildFailureProceed": true
+    "java.debug.settings.onBuildFailureProceed": true,
+    "java.configuration.runtimes": [
+        {
+            "name": "JavaSE-11",
+            "path": "C:\\Users\\fadri\\AppData\\Local\\Programs\\Eclipse Adoptium\\jdk-11.0.32.101-hotspot",
+            "default": true
+        }
+    ]
 }
