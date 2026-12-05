@@ -56,8 +56,9 @@ public class UserInterface {
                     break;
                 }
                 case 6: {
-                    this.booksManager.savingFile();
-                    break main;
+                    if(this.savingRecords()) {
+                        break main;
+                    }
                 }
             }
         }
@@ -271,11 +272,53 @@ public class UserInterface {
                     break;
                 }
                 case 2: {
-                    
+                    this.borrowedBooks.viewAllActiveBorrowings();
+                    break;
+                }
+                case 3: {
+                    this.borrowedBooks.viewAllReturnedBooks();
+                    break;
+                }
+                case 4: {
+                    break main;
+                }
+                default: {
+                    System.out.println("Invalid Input.");
                 }
             }
-
-            
         }
+    }
+
+    public boolean savingRecords() {
+        System.out.println("========================================");
+        System.out.println("           LIBRARY SYSTEM");
+        System.out.println("========================================\n");
+
+        
+        
+        main:
+        while (true) { 
+            System.out.print("Are you sure you want to exit? (Y/N): ");
+            String confirm = this.scan.nextLine().toUpperCase();
+            
+            switch(confirm) {
+                case "Y": {
+                    System.out.println("Saving records...");
+                    this.booksManager.savingFile();
+                    System.out.println("Data saved successfully.\n");
+
+                    System.out.println("Thank you for using the Library Borrowing System!");
+                    System.out.println("Program terminated.");
+                    return true;    
+                }
+                case "N": {
+                    break main;
+                }
+                default: {
+                    System.out.println("Invalid Input.");
+                }
+            }
+        }
+        return false;
     }
 }

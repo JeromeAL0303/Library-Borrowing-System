@@ -126,10 +126,37 @@ public class BorrowedBookManager extends BooksManager {
     }
 
     public void viewAllActiveBorrowings() {
-
+        int activeBorrowNumber = 0;
+        System.out.println("ACTIVE BORROWINGS");
+        System.out.println("----------------------------------------\n");
+        for(BorrowedBook book : this.borrowedBook) {
+            if(book.getStatus().equals(this.bookStatus(true))) {
+                activeBorrowNumber++;
+                System.out.println("Book ID: " + book.getBookId());
+                System.out.println("Title: " + book.getBookTitle());
+                System.out.println("Borrower: " + book.getBorrowedName());
+                System.out.println("Borrow Date: " + book.getBorrowedDate() + "\n");
+                System.out.println("Status: " + book.getStatus());
+            }
+        }
+        System.out.println("Total Active Borrowings: " + activeBorrowNumber);
     }
 
     public void viewAllReturnedBooks() {
-        
+        int returnedNumberBooks = 0;
+        System.out.println("RETURNED BOOKS");
+        System.out.println("----------------------------------------\n");
+        for(BorrowedBook book : this.borrowedBook) {
+            if(book.getStatus().equals(this.bookStatus(false))) {
+                returnedNumberBooks++;
+                System.out.println("Book ID: " + book.getBookId());
+                System.out.println("Title: " + book.getBookTitle());
+                System.out.println("Borrower: " + book.getBorrowedName());
+                System.out.println("Borrow Date: " + book.getBorrowedDate());
+                System.out.println("Return Date: " + book.getReturnDate());
+                System.out.println("Status: " + book.getStatus());
+            }
+        }
+        System.out.println("Total Returned Books: " + returnedNumberBooks);
     }
 }
