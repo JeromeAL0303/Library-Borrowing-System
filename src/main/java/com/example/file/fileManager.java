@@ -129,7 +129,7 @@ public class fileManager {
             Files.writeString(this.bookFile, "bookId,title,author,status");
 
             for(Book book : this.books) {
-                Files.writeString(this.bookFile, book.getBookId() + "," + book.getTitle() + "," + book.getAuthor() + "," + book.getStatus(), StandardOpenOption.APPEND);
+                Files.writeString(this.bookFile,"\n" + book.getBookId() + "," + book.getTitle() + "," + book.getAuthor() + "," + book.getStatus(), StandardOpenOption.APPEND);
             }
         } catch (IOException e) {
             System.out.println(e);
@@ -142,7 +142,7 @@ public class fileManager {
             Files.writeString(this.bookBorrowedFile, "recordId,bookId,title,borrowedName,borrowedDate,returnDate,status");
     
             for(BorrowedBook borrow : this.borrowedBooks) {
-                Files.writeString(this.bookBorrowedFile, borrow.getRecordId() + "," + borrow.getBookId() + "," + borrow.getBookTitle() + "," + borrow.getBorrowedName() + "," + borrow.getBorrowedDate() + "," + borrow.getReturnDate() + "," + borrow.getStatus(), StandardOpenOption.APPEND);
+                Files.writeString(this.bookBorrowedFile, "\n" + borrow.getRecordId() + "," + borrow.getBookId() + "," + borrow.getBookTitle() + "," + borrow.getBorrowedName() + "," + borrow.getBorrowedDate() + "," + borrow.getReturnDate() + "," + borrow.getStatus(), StandardOpenOption.APPEND);
             }
         } catch (IOException e) {
             System.out.println(e);

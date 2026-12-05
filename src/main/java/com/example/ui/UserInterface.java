@@ -59,6 +59,10 @@ public class UserInterface {
                     if(this.savingRecords()) {
                         break main;
                     }
+                    break;
+                }
+                default: {
+                    System.out.println("Invalid Input.");
                 }
             }
         }
@@ -96,7 +100,12 @@ public class UserInterface {
                     System.out.print("Author: ");
                     String author = this.scan.nextLine();
 
-                    this.booksManager.addBook(title, author);
+                    
+                    if (! this.booksManager.addBook(title, author)) {
+                        System.out.println("Book not added.");
+                    }
+
+                    break;
                 }
                 case 3: {
                     System.out.println("========================================");
@@ -112,9 +121,10 @@ public class UserInterface {
                     if(this.booksManager.removeBook(title, author)) {
                         System.out.println("Book successfully remove.");
                     }
+                    break;
                 }
                 case 4: {
-                    this.start();
+                    break main;
                 }
                 default: {
                     System.out.println("Invalid Input.");
@@ -143,7 +153,7 @@ public class UserInterface {
                 
                 confirm:
                 while(true) {
-                    System.out.println("Confirm borrowing? (Y/N): ");
+                    System.out.print("Confirm borrowing? (Y/N): ");
                     String confirm = this.scan.nextLine().toUpperCase();
 
                     switch(confirm) {
@@ -161,6 +171,7 @@ public class UserInterface {
 
                     }
                 }
+                break main;
             } 
 
         }
@@ -296,7 +307,7 @@ public class UserInterface {
 
         
         
-        main:
+        con:
         while (true) { 
             System.out.print("Are you sure you want to exit? (Y/N): ");
             String confirm = this.scan.nextLine().toUpperCase();
@@ -309,16 +320,17 @@ public class UserInterface {
 
                     System.out.println("Thank you for using the Library Borrowing System!");
                     System.out.println("Program terminated.");
-                    return true;    
+                    return true;
                 }
                 case "N": {
-                    break main;
+                    break con;
                 }
                 default: {
                     System.out.println("Invalid Input.");
                 }
             }
         }
+        System.out.println("Not saved.");
         return false;
     }
 }

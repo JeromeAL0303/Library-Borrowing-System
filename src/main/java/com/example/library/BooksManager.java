@@ -54,7 +54,7 @@ public class BooksManager {
             }
         }
        
-        this.book.add(new Book(bookId, title, author, this.bookStatus(true)));
+        this.book.add(new Book(bookId, title, author, this.bookStatus(false)));
    
         System.out.println("Book successfully added!\n");
         System.out.println("Generated Book ID: " + bookId);
@@ -62,7 +62,7 @@ public class BooksManager {
     }
 
     public boolean removeBook(String title, String author) {
-        int bookId = 100;
+        int bookId = 101;
         
         for(Book book : this.book) {
             if(book.getTitle().equals(title) && book.getAuthor().equals(author)) {
@@ -87,11 +87,11 @@ public class BooksManager {
 
             //Book ID
             for(Book book : this.book) {
-                if (Integer.valueOf(search[0]) == 1 && Integer.valueOf(search[1]) == book.getBookId()) {
+                if (search[0].equals("bookId") && Integer.valueOf(search[1]) == book.getBookId()) {
                     System.out.println(book);
-                } else if(Integer.valueOf(search[0]) == 2 && book.getTitle().contains(search[1])) {
+                } else if(search[0].equals("title") && book.getTitle().contains(search[1])) {
                     System.out.println(book);
-                } else if(Integer.valueOf(search[0]) == 3 && book.getAuthor().contains(search[1])) {
+                } else if(search[0].equals("author") && book.getAuthor().contains(search[1])) {
                     System.out.println(book);
                 }
             }
