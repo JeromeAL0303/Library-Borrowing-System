@@ -82,7 +82,14 @@ public class BooksManager {
     public void searchBook(String[] finder) {
         String[] search = finder;
         
+        String column = "\n";
 
+        for (String name : this.file.getBookColumnName()) {
+            column = column +  name + " | ";
+        }
+
+        System.out.println(column);
+        
         if(! (search[0] == null && search[1] == null)) {
 
             //Book ID
@@ -95,6 +102,8 @@ public class BooksManager {
                     System.out.println(book);
                 }
             }
+        } else {
+            System.out.println("No Records.");
         }
     }
 
